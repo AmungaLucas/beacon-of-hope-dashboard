@@ -1091,6 +1091,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   box-sizing: border-box;
 }
 html {
+  /* The studio reads best at 80% zoom - bake that density in so 100% fits. */
+  zoom: 0.8;
   font-size: 16px;
   font-family: var(--font-ui);
   font-synthesis: none;

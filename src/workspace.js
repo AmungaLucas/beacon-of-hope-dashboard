@@ -310,9 +310,13 @@ function showDash() {
   document.body.classList.add("authed");
   setDrawer(false);
   $("whoami").innerHTML =
-    "<b>" + esc(me.name) + "</b>" + (isAdmin() ? "Administrator" : "Editor");
-  $("identityAvatar").textContent = initials(me.name);
+    "<b>" +
+    esc(me.name) +
+    "</b>" +
+    esc(me.email || "") +
+    (isAdmin() ? " · Administrator" : " · Editor");
   $("headerAvatar").textContent = initials(me.name);
+  $("profileName").textContent = me.name;
   $("welcomeLabel").textContent =
     "WELCOME BACK, " + String(me.name).split(" ")[0].toUpperCase();
   document
@@ -1583,16 +1587,34 @@ function boot() {
     document.documentElement.dataset.palette || "original",
     document.documentElement.classList.contains("dark"),
   );
-  for (const id of ["appearanceButton", "loginAppearance"])
-    $(id).addEventListener("click", () => UI.showDialog($("appearanceDialog")));
+  const closeProfile = () => {
+    $("profileDropdown").hidden = true;
+    $("profileBtn").setAttribute("aria-expanded", "false");
+  };
+  $("profileBtn").addEventListener("click", () => {
+    const open = $("profileDropdown").hidden;
+    $("profileDropdown").hidden = !open;
+    $("profileBtn").setAttribute("aria-expanded", String(open));
+  });
+  for (const id of ["settingsButton", "loginAppearance"])
+    $(id).addEventListener("click", () => {
+      closeProfile();
+      UI.showDialog($("appearanceDialog"));
+    });
+  document.addEventListener("click", (event) => {
+    if (!$("profile").contains(event.target)) closeProfile();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !$("profileDropdown").hidden) {
+      closeProfile();
+      $("profileBtn").focus();
+    }
+  });
   $("themeMode").addEventListener("click", () =>
     appearance(
       document.documentElement.dataset.palette || "original",
       !document.documentElement.classList.contains("dark"),
     ),
-  );
-  $("privacyButton").addEventListener("click", () =>
-    UI.showDialog($("privacyDialog")),
   );
   $("confirmCancel").addEventListener("click", () =>
     $("confirmDialog").close("cancel"),

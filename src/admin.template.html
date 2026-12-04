@@ -35,31 +35,7 @@
             <span data-icon="close"></span>
           </button>
         </div>
-        <div class="workspace-switch">
-          <span class="workspace-monogram">B</span
-          ><span
-            ><strong>Beacon of Hope</strong
-            ><small>Your ministry workspace</small></span
-          ><span class="pill">Studio</span>
-        </div>
         <nav id="nav" class="side-nav" aria-label="Main navigation"></nav>
-        <div class="side-foot">
-          <div class="ministry-note">
-            <span data-icon="leaf"></span
-            ><strong>A little light. Every day.</strong>
-            <p>Thoughtful words. Lasting hope.</p>
-          </div>
-          <button id="privacyButton" class="privacy-link">
-            <span data-icon="shield"></span>Built on trust & privacy
-          </button>
-          <div class="identity">
-            <span class="avatar" id="identityAvatar">B</span>
-            <div class="who" id="whoami"></div>
-            <button id="logoutBtn" class="icon-btn" aria-label="Sign out">
-              <span data-icon="exit"></span>
-            </button>
-          </div>
-        </div>
       </aside>
     </div>
     <dialog
@@ -99,14 +75,29 @@
             aria-label="Switch to dark mode"
           >
             <span data-icon="moon"></span></button
-          ><button
-            class="icon-btn"
-            id="appearanceButton"
-            aria-label="Appearance preferences"
-          >
-            <span data-icon="palette"></span></button
           ><span class="header-divider"></span
-          ><span class="avatar" id="headerAvatar">B</span>
+          ><div class="profile" id="profile">
+            <button
+              id="profileBtn"
+              class="profile-btn"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-label="Profile menu"
+            >
+              <span class="avatar" id="headerAvatar">B</span>
+              <span class="profile-name" id="profileName"></span>
+              <span data-icon="chevron-down"></span>
+            </button>
+            <div class="profile-dropdown" id="profileDropdown" hidden>
+              <div class="profile-id" id="whoami"></div>
+              <button id="settingsButton" class="profile-item">
+                <span data-icon="palette"></span>Settings
+              </button>
+              <button id="logoutBtn" class="profile-item">
+                <span data-icon="exit"></span>Log out
+              </button>
+            </div>
+          </div>
         </div>
       </header>
       <main id="workspaceMain" tabindex="-1">
