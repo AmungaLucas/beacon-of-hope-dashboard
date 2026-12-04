@@ -1,0 +1,13 @@
+{
+  "name": "beacon-of-hope-studio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "npm run build && node --check src/studio.js && node --check src/workspace.js && node --test test/*.test.mjs",
+    "predev": "node scripts/build.mjs",
+    "dev": "node preview/server.mjs",
+    "sync:backend": "npm run build && node scripts/sync-backend.mjs"
+  }
+}

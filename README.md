@@ -1,42 +1,72 @@
-# Beacon of Hope — Studio dashboard
+# Beacon of Hope Studio
 
-The raw source of the Studio content dashboard: a single-file admin UI
-(`admin.html`) that the Beacon of Hope team uses to run the ministry app —
-devotionals, inspirations, giving, member accounts, WhatsApp broadcasting,
-and the aggregate mood/journey insights.
+The ministry dashboard, redesigned using the supplied Amunga design system.
+Inter and JetBrains Mono fonts, all five palettes in light and dark modes,
+accessible controls and keyboard interactions are bundled into the page.
 
-## How it is served
+## Deploy
 
-This file is deployed as `public/admin.html` inside the
-[beacon_of_hope](https://github.com/AmungaLucas/beacon_of_hope) backend and is
-served by the same Express server at `/admin.html` on
-https://beacon.jobready.co.ke. There is no separate build step — the file is
-the entire dashboard (HTML, CSS and JS in one place). The API layer it talks
-to lives in the backend repo (`src/studio.js`); this repository exists so the
-dashboard's raw source can be reviewed on its own.
+The generated **admin.html** is the complete deployment file. Copy it to
+**public/admin.html** in the AmungaLucas/beacon_of_hope backend, keeping its
+existing configuration and database. No hosting npm install is needed for this
+UI update. The matching backend update also serves /admin.html alongside
+/admin and /admin/.
 
-## Sign in
+The dashboard uses same-origin /api/v1 requests and the existing staff bearer
+session. It preserves the boh-studio-token and boh-studio-me storage keys.
+Editors create drafts and submit them for review; administrators manage
+publication, people, giving, AI access, WhatsApp and audit records.
 
-The dashboard uses the same email and password as the Beacon of Hope app.
-Only **editor** and **administrator** accounts can open it. The session token
-is kept in the browser (`localStorage`) and sent as a bearer token.
+## Raw source
 
-## What it reads and writes
+- src/admin.template.html: application shell and all screen/form markup.
+- src/foundation.css: supplied component contract and licensed bundled fonts.
+- src/workspace.css: Beacon layout, responsive rules and screen styling.
+- src/ui.js: supplied keyboard, dropdown, dialog and notification behavior.
+- src/studio.js: retained application workflow adapters.
+- src/workspace.js: dashboard views, state, confirmations and workflow updates.
+- src/domain.mjs: date, money, URL and export helpers shared with tests.
 
-- **Overview** — `GET /admin/overview` (totals + giving summary)
-- **Devotions** — `GET/POST/PUT/DELETE /studio/devotionals`, AI draft
-  generation and autofill (`/studio/devotionals/generate`, `/autofill`)
-- **Inspirations** — `GET/POST/PUT/DELETE /studio/inspirations`
-- **Giving** — donation report (`GET /admin/overview` sections)
-- **Accounts** — `GET /studio/accounts`, role changes and AI entitlements,
-  `GET /studio/audit` (audit trail)
-- **WhatsApp** — groups, sync, queue flush, QR and reset
-  (`/studio/whatsapp*`)
-- **Mood & journey insights** — `GET /studio/mood/summary` and
-  `GET /studio/journey/summary`
+Build and verify on Node 24 or later. No dependencies need installing:
 
-## Privacy stance
+    npm run build
+    npm run check
 
-The mood and journey panels show **aggregates only** — counts, days and live
-streaks. No user identities, no check-in notes and no journal text ever reach
-the dashboard: the studio sees the shape of the congregation, not confessions.
+To update the backend working copy from this repository:
+
+    npm run sync:backend -- ../beacon_of_hope
+
+Commit the source and generated admin.html in this repo, and the matching
+public/admin.html in the backend repo. The sync script validates the backend
+package name before copying.
+
+## Design preview
+
+    npm run dev
+
+Open http://localhost:3000. The preview server uses fictional in-memory data.
+It never connects to your live database, payment providers or WhatsApp bot.
+The preview page supplies public test sign-in actions. Its banner and sample
+accounts are added only by preview/server.mjs, never by the deployed page.
+/mobile is a 390px-wide iframe for responsive review.
+
+## Workflows
+
+The overview uses real aggregates and recent content, with a publishing desk,
+upcoming reading, anonymous mood distribution and seven-day journey chart.
+The library supports title/status filtering and API pagination. The writing
+room prioritizes the English reflection, with scripture and publication
+settings alongside it. Existing automatic Kiswahili generation is preserved.
+
+Appearance preferences are local to the browser. Scheduling and AI access
+dates explicitly use Africa/Nairobi. Giving reports convert overview cents to
+shillings; CSV exports contain the loaded records and escape spreadsheet
+formulas. Publication, destructive actions and WhatsApp sends use explicit
+confirmation dialogs. Drafts warn before discarding unsaved changes.
+
+AI access can be granted to any account in the existing accounts endpoint,
+including a member without an entitlement record. No charge is created by an
+access adjustment. Private notes, journal text and individual mood check-ins
+are never included in the dashboard's anonymous insights.
+
+This UI update does not migrate the database or change the mobile app.

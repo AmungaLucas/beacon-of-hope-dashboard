@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0c857b" />
+    <meta
+      name="description"
+      content="A thoughtful ministry workspace for Beacon of Hope."
+    />
+    <title>Beacon of Hope · Studio</title>
+    <script>
+      try{const p=JSON.parse(localStorage.getItem('boh-studio-appearance')||'{}');if(['slate','sand','sage','mauve'].includes(p.palette))document.documentElement.dataset.palette=p.palette;if(p.dark===true)document.documentElement.classList.add('dark')}catch{}
+    </script>
+    <style>
+      __STYLES__
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#workspaceMain">Skip to content</a>
+    <div id="desktopSidebar">
+      <aside id="sidebar" class="studio-sidebar" aria-label="Studio navigation">
+        <div class="side-brand">
+          <a href="#overview" class="brand brand-home"
+            ><span class="brand-mark" data-icon="beacon"></span
+            ><span
+              ><strong>beacon of hope.</strong
+              ><small>MINISTRY STUDIO</small></span
+            ></a
+          ><button
+            id="drawerClose"
+            class="icon-btn"
+            aria-label="Close navigation"
+          >
+            <span data-icon="close"></span>
+          </button>
+        </div>
+        <div class="workspace-switch">
+          <span class="workspace-monogram">B</span
+          ><span
+            ><strong>Beacon of Hope</strong
+            ><small>Your ministry workspace</small></span
+          ><span class="pill">Studio</span>
+        </div>
+        <nav id="nav" class="side-nav" aria-label="Main navigation"></nav>
+        <div class="side-foot">
+          <div class="ministry-note">
+            <span data-icon="leaf"></span
+            ><strong>A little light. Every day.</strong>
+            <p>Thoughtful words. Lasting hope.</p>
+          </div>
+          <button id="privacyButton" class="privacy-link">
+            <span data-icon="shield"></span>Built on trust & privacy
+          </button>
+          <div class="identity">
+            <span class="avatar" id="identityAvatar">B</span>
+            <div class="who" id="whoami"></div>
+            <button id="logoutBtn" class="icon-btn" aria-label="Sign out">
+              <span data-icon="exit"></span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <dialog
+      class="ui-dialog drawer"
+      id="navigationDrawer"
+      aria-label="Studio navigation"
+      data-dismiss="outside"
+    ></dialog>
+    <div id="backdrop" hidden></div>
+    <div class="studio-shell">
+      <header class="workspace-header" id="topbar">
+        <button
+          id="menuBtn"
+          class="icon-btn"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="navigationDrawer"
+        >
+          <span data-icon="menu"></span>
+        </button>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <span>Workspace</span><span aria-hidden="true">/</span
+          ><strong id="breadcrumb" aria-current="page">Overview</strong>
+        </nav>
+        <form id="globalSearchForm" class="global-search" role="search">
+          <span data-icon="search"></span
+          ><input
+            id="globalSearch"
+            aria-label="Find a devotional"
+            placeholder="Find a devotional…"
+          /><kbd aria-hidden="true">⌘ K</kbd>
+        </form>
+        <div class="header-actions">
+          <button
+            class="icon-btn"
+            id="themeMode"
+            aria-label="Switch to dark mode"
+          >
+            <span data-icon="moon"></span></button
+          ><button
+            class="icon-btn"
+            id="appearanceButton"
+            aria-label="Appearance preferences"
+          >
+            <span data-icon="palette"></span></button
+          ><span class="header-divider"></span
+          ><span class="avatar" id="headerAvatar">B</span>
+        </div>
+      </header>
+      <main id="workspaceMain" tabindex="-1">
+        <div class="login" id="login">
+          <section class="login-story">
+            <a class="brand brand-home" href="#"
+              ><span class="brand-mark" data-icon="beacon"></span
+              ><strong>beacon of hope.</strong></a
+            >
+            <div>
+              <span class="eyebrow">A SMALL LIGHT CAN GO A LONG WAY</span>
+              <h1>Make room<br />for a little hope.</h1>
+              <p>
+                A thoughtful space to create, encourage and care for your
+                community.
+              </p>
+            </div>
+            <div class="login-verse">
+              <span data-icon="book"></span>
+              <p>
+                “Let your light shine before others.”<small>MATTHEW 5:16</small>
+              </p>
+            </div>
+            <div class="lighthouse-art" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+          </section>
+          <section class="login-form">
+            <div class="login-tools">
+              <button
+                id="loginAppearance"
+                class="icon-btn"
+                aria-label="Appearance preferences"
+              >
+                <span data-icon="palette"></span>
+              </button>
+            </div>
+            <span class="eyebrow">WELCOME TO THE STUDIO</span>
+            <h2>Good to have you here.</h2>
+            <p>Sign in to your ministry workspace.</p>
+            <div class="login-fields">
+              <label class="field" for="email"
+                >Email address<input
+                  id="email"
+                  type="email"
+                  autocomplete="username"
+                  placeholder="you@yourministry.org"
+                  aria-describedby="emailErr"
+              /></label>
+              <div id="emailErr" class="err"></div>
+              <label class="field" for="password">Password</label>
+              <div class="pw-row">
+                <input
+                  id="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Enter your password"
+                  aria-describedby="passwordErr"
+                /><button
+                  id="pwToggle"
+                  class="icon-btn pw-toggle"
+                  aria-label="Show password"
+                >
+                  <span data-icon="eye"></span>
+                </button>
+              </div>
+              <div class="err" id="passwordErr"></div>
+              <div class="err" id="loginErr" role="alert"></div>
+              <button id="loginBtn" class="btn primary large">
+                Sign in to Studio
+              </button>
+            </div>
+            <p class="login-helper">
+              <span data-icon="shield"></span>For administrators and editors.<br />Use
+              the same account as your Beacon of Hope app.
+            </p>
+            <small class="login-copyright"
+              >ROOTED IN SCRIPTURE. GROWING IN HOPE.</small
+            >
+          </section>
+        </div>
+        <div id="dash" class="content" style="display:none">
+          <div
+            id="workspaceError"
+            class="callout danger"
+            role="alert"
+            hidden
+          ></div>
+          <section id="sec-overview" class="sec">
+            <div class="page-heading">
+              <div>
+                <span class="eyebrow" id="welcomeLabel"
+                  >YOUR MINISTRY AT A GLANCE</span
+                >
+                <h1>Overview</h1>
+                <p class="page-sub">
+                  Keep your community encouraged, one day at a time.
+                </p>
+              </div>
+              <div class="heading-actions">
+                <span class="date-label" id="todayLabel"></span
+                ><button class="btn primary" data-new-devotion>
+                  <span data-icon="plus"></span>New devotional
+                </button>
+              </div>
+            </div>
+            <div class="metric-grid" id="cards" aria-live="polite"></div>
+            <div class="overview-columns">
+              <section class="panel publishing-desk">
+                <div class="panel-heading">
+                  <div>
+                    <h2>Your publishing desk</h2>
+                    <p>A little care before it reaches someone’s day.</p>
+                  </div>
+                  <button class="btn ghost small" data-go="devotions">
+                    View library
+                  </button>
+                </div>
+                <div class="desk-tabs" id="deskTabs">
+                  <button class="active" data-desk="all" aria-pressed="true">
+                    Recent content</button
+                  ><button data-desk="review" aria-pressed="false">
+                    Needs review <span id="reviewCount">0</span></button
+                  ><button data-desk="published" aria-pressed="false">
+                    Published
+                  </button>
+                </div>
+                <div id="recentContent"></div>
+                <div class="panel-footer">
+                  <span id="deskSummary">Loading your content…</span
+                  ><button class="text-action" data-new-devotion>
+                    Create a devotional
+                  </button>
+                </div>
+              </section>
+              <section class="panel next-reading">
+                <div class="panel-heading">
+                  <div>
+                    <span class="eyebrow">NEXT UP</span>
+                    <h2>A word for tomorrow</h2>
+                  </div>
+                  <span class="icon-tile" data-icon="book"></span>
+                </div>
+                <div id="nextReading"></div>
+                <div class="quiet-tip">
+                  <span data-icon="leaf"></span>
+                  <p>
+                    One passage. One honest reflection.<br />One small step to
+                    carry into the day.
+                  </p>
+                </div>
+              </section>
+            </div>
+            <div class="section-intro">
+              <div>
+                <h2>A community, growing in hope</h2>
+                <p>Small daily rhythms, seen together.</p>
+              </div>
+              <span class="privacy-badge"
+                ><span data-icon="shield"></span>Anonymous insights</span
+              >
+            </div>
+            <div class="insight-grid">
+              <section class="panel" id="moodPanel">
+                <div class="panel-heading">
+                  <div>
+                    <h3>How your community is feeling</h3>
+                    <p id="moodHint">Check-ins over the last 7 days</p>
+                  </div>
+                  <span class="period-label">7 days</span>
+                </div>
+                <div id="moodVisual" class="mood-visual"></div>
+                <div class="insight-data">
+                  <table id="moodTable">
+                    <caption>
+                      Anonymous mood totals
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th>Mood</th>
+                        <th>Check-ins</th>
+                        <th>Share</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div class="insight-footer">
+                  Individual check-ins and notes stay private.
+                </div>
+              </section>
+              <section class="panel" id="journeyPanel">
+                <div class="panel-heading">
+                  <div>
+                    <h3>Showing up, day by day</h3>
+                    <p id="journeyHint">Daily journey completions</p>
+                  </div>
+                  <span class="period-label">7 days</span>
+                </div>
+                <div id="journeyVisual" class="journey-visual"></div>
+                <div class="insight-data">
+                  <table id="journeyTable">
+                    <caption>
+                      Anonymous journey totals
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th>Day</th>
+                        <th>Completions</th>
+                        <th>Share</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div class="insight-footer" id="journeyFoot">
+                  Streaks belong to readers. Their stories stay private.
+                </div>
+              </section>
+            </div>
+            <div class="workspace-footer">
+              <span id="connectionLabel">Connecting to your workspace</span
+              ><span>Made for the work of hope.</span>
+            </div>
+          </section>
+          <div id="sec-devotions" class="sec">
+            <div class="page-heading">
+              <div>
+                <span class="eyebrow">BEACON OF HOPE STUDIO</span>
+                <h1>Devotionals</h1>
+                <p class="page-sub">
+                  Write, review, schedule and publish the daily devotional.
+                </p>
+              </div>
+              <div class="heading-actions">
+                <button class="btn secondary adminOnly" id="devAutofill">
+                  Draft tomorrow’s</button
+                ><button class="btn primary" id="devNew">
+                  <span data-icon="plus"></span>New devotional
+                </button>
+              </div>
+            </div>
+            <section class="panel table-panel" id="devList">
+              <div class="table-toolbar">
+                <label class="search-field"
+                  ><span data-icon="search"></span
+                  ><input
+                    id="devQ"
+                    placeholder="Search devotional titles…"
+                    aria-label="Search devotional titles"
+                /></label>
+                <div class="toolbar-actions">
+                  <select
+                    id="devStatus"
+                    data-ui-select
+                    aria-label="Filter devotional status"
+                  >
+                    <option value="">All statuses</option>
+                    <option value="draft">Draft</option>
+                    <option value="review">In review</option>
+                    <option value="published">Published</option></select
+                  ><button
+                    class="icon-btn"
+                    id="devRefresh"
+                    aria-label="Refresh devotionals"
+                  >
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M21 8a9 9 0 0 0-15-4L3 7M3 2v5h5M3 16a9 9 0 0 0 15 4l3-3M21 22v-5h-5"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="scroll">
+                <table id="devTable">
+                  <thead>
+                    <tr>
+                      <th>Title</th>
+                      <th>Status</th>
+                      <th>Publishes</th>
+                      <th>Updated</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="pagination">
+                <span id="devRange" aria-live="polite"></span>
+                <div class="pagination-actions">
+                  <button class="btn secondary small" id="devPrev">
+                    Previous</button
+                  ><span id="devPageLabel">Page 1</span
+                  ><button class="btn secondary small" id="devNext">
+                    Next
+                  </button>
+                </div>
+              </div>
+              <div class="ok" id="devMsg" role="status"></div>
+            </section>
+            <section
+              class="panel editor-panel"
+              id="devEditor"
+              style="display:none"
+            >
+              <div class="bar">
+                <h2 style="margin:0; flex:1" id="devEditorTitle">
+                  New devotion
+                </h2>
+                <button class="btn small" id="devClose">Close</button>
+              </div>
+              <div class="editor-layout">
+                <div class="editor-writing">
+                  <div class="fieldpair">
+                    <div class="writing-title">
+                      <h3>Your reflection</h3>
+                      <span class="pill">English</span>
+                    </div>
+                    <label class="f" for="en_title">Title</label
+                    ><input id="en_title" />
+                    <label class="f" for="en_subtitle">Subtitle</label
+                    ><input id="en_subtitle" />
+                    <label class="f" for="en_reflection">Reflection</label
+                    ><textarea id="en_reflection"></textarea>
+                    <label class="f" for="en_application">A step to take</label
+                    ><textarea id="en_application"></textarea>
+                    <label class="f" for="en_prayer">Prayer</label
+                    ><textarea id="en_prayer"></textarea>
+                    <label class="f" for="en_question">Question</label
+                    ><textarea id="en_question"></textarea>
+                  </div>
+                </div>
+                <aside class="editor-settings">
+                  <div class="settings-block">
+                    <div class="grid4">
+                      <div>
+                        <label class="f" for="devBook">Book</label
+                        ><select data-ui-select id="devBook"></select>
+                      </div>
+                      <div>
+                        <label class="f" for="devChapter">Chapter</label
+                        ><input
+                          id="devChapter"
+                          type="number"
+                          min="1"
+                          max="150"
+                          value="23"
+                        />
+                      </div>
+                      <div>
+                        <label class="f" for="devVerseStart">Verse from</label
+                        ><input
+                          id="devVerseStart"
+                          type="number"
+                          min="1"
+                          max="176"
+                          value="1"
+                        />
+                      </div>
+                      <div>
+                        <label class="f" for="devVerseEnd">Verse to</label
+                        ><input
+                          id="devVerseEnd"
+                          type="number"
+                          min="1"
+                          max="176"
+                          value="6"
+                        />
+                      </div>
+                    </div>
+                    <div class="grid3">
+                      <div>
+                        <label class="f" for="devCategory">Category</label
+                        ><input id="devCategory" placeholder="Daily walk" />
+                      </div>
+                      <div>
+                        <label class="f" for="devMinutes">Minutes</label
+                        ><input
+                          id="devMinutes"
+                          type="number"
+                          min="1"
+                          max="120"
+                          value="5"
+                        />
+                      </div>
+                      <div>
+                        <label class="f" for="devTheme"
+                          >Theme for the AI writer (optional)</label
+                        ><input
+                          id="devTheme"
+                          placeholder="e.g. trusting God in a hard season"
+                        />
+                      </div>
+                    </div>
+                    <div class="bar" style="margin-top:12px">
+                      <button class="btn secondary" id="devGenerate">
+                        Generate a draft
+                      </button>
+                      <span class="hint"
+                        >Generates the English draft — Kiswahili is translated
+                        automatically. Review before saving.</span
+                      >
+                    </div>
+                  </div>
+                  <div class="settings-block">
+                    <div class="adminWrap" style="display:none">
+                      <label class="f" for="devPublishAt"
+                        >Publication · East Africa Time</label
+                      ><input
+                        id="devPublishAt"
+                        type="text"
+                        placeholder="YYYY-MM-DD HH:mm"
+                        style="width:auto"
+                      />
+                      <button class="btn secondary" id="devPublish">
+                        Publish
+                      </button>
+                      <button class="btn secondary" id="devUnpublish">
+                        Unpublish
+                      </button>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+              <div class="editor-savebar">
+                <span id="devState" class="hint">Not saved yet</span>
+                <div>
+                  <button class="btn secondary" id="devSubmit">
+                    Submit for review</button
+                  ><button class="btn primary" id="devSave">Save draft</button>
+                </div>
+              </div>
+              <div class="err" id="devErr"></div>
+            </section>
+          </div>
+
+          <div id="sec-inspirations" class="sec">
+            <div class="page-heading">
+              <div>
+                <span class="eyebrow">BEACON OF HOPE STUDIO</span>
+                <h1>Inspirations</h1>
+                <p class="page-sub">
+                  Short encouragement videos for the app feed.
+                </p>
+              </div>
+              <div class="heading-actions">
+                <button class="btn primary" id="insNew">New inspiration</button>
+              </div>
+            </div>
+            <section class="panel">
+              <div class="table-toolbar">
+                <label class="search-field"
+                  ><span data-icon="search"></span
+                  ><input
+                    id="insSearch"
+                    placeholder="Search inspirations…"
+                    aria-label="Search inspirations"
+                /></label>
+              </div>
+              <div class="scroll">
+                <table id="insTable">
+                  <thead>
+                    <tr>
+                      <th>Title</th>
+                      <th>Status</th>
+                      <th>Publishes</th>
+                      <th>Link</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="ok" id="insMsg"></div>
+            </section>
+            <section
+              class="panel editor-panel"
+              id="insEditor"
+              style="display:none"
+            >
+              <div class="bar">
+                <h2 style="margin:0; flex:1" id="insEditorTitle">
+                  New inspiration
+                </h2>
+                <button class="btn small" id="insClose">Close</button>
+              </div>
+              <div class="grid2">
+                <div>
+                  <label class="f" for="ins_title">Title (EN)</label
+                  ><input id="ins_title" />
+                </div>
+                <div>
+                  <label class="f" for="ins_titleSw">Title (SW)</label
+                  ><input id="ins_titleSw" />
+                </div>
+                <div>
+                  <label class="f" for="ins_description">Description (EN)</label
+                  ><textarea id="ins_description"></textarea>
+                </div>
+                <div>
+                  <label class="f" for="ins_descriptionSw"
+                    >Description (SW)</label
+                  ><textarea id="ins_descriptionSw"></textarea>
+                </div>
+                <div>
+                  <label class="f" for="ins_url">TikTok video URL</label
+                  ><input
+                    id="ins_url"
+                    placeholder="https://www.tiktok.com/@name/video/1234567890"
+                  />
+                </div>
+                <div>
+                  <label class="f" for="ins_category">Category</label
+                  ><input id="ins_category" placeholder="Hope" />
+                </div>
+              </div>
+              <div class="bar" style="margin-top:12px">
+                <button class="btn primary" id="insSave">Save draft</button>
+                <button class="btn secondary" id="insSubmit">
+                  Submit for review
+                </button>
+                <span class="adminWrap2" style="display:none">
+                  <input
+                    id="insPublishAt"
+                    type="text"
+                    placeholder="YYYY-MM-DD HH:mm"
+                    style="width:auto"
+                  />
+                  <button class="btn secondary" id="insPublish">Publish</button>
+                  <button class="btn secondary" id="insUnpublish">
+                    Unpublish
+                  </button>
+                  <button class="btn danger" id="insDelete">Delete</button>
+                </span>
+                <span id="insState" class="hint"></span>
+              </div>
+              <div class="err" id="insErr"></div>
+            </section>
+          </div>
+
+          <div id="sec-people" class="sec">
+            <div class="page-heading">
+              <div>
+                <span class="eyebrow">BEACON OF HOPE STUDIO</span>
+                <h1>People & permissions</h1>
+                <p class="page-sub">
+                  Your community and the trust you place in your team. Every
+                  role change is audited.
+                </p>
+              </div>
+            </div>
+            <section class="panel">
+              <div class="table-toolbar">
+                <label class="search-field"
+                  ><span data-icon="search"></span
+                  ><input
+                    id="peopleSearch"
+                    placeholder="Search name or email…"
+                    aria-label="Search people" /></label
+                ><select
+                  id="peopleRole"
+                  data-ui-select
+                  aria-label="Filter member role"
+                >
+                  <option value="">All roles</option>
+                  <option value="user">Readers</option>
+                  <option value="editor">Editors</option>
+                  <option value="admin">Administrators</option>
+                </select>
+              </div>
+              <div class="scroll">
+                <table id="peopleTable">
+                  <thead>
+                    <tr>
+                      <th>Joined</th>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Role</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="ok" id="peopleMsg"></div>
+            </section>
+          </div>
+
+          <div id="sec-finances" class="sec">
+            <div class="page-heading">
+              <div>
+                <span class="eyebrow">BEACON OF HOPE STUDIO</span>
+                <h1>Giving & finances</h1>
+                <p class="page-sub">
+                  Every gift, with provider status and export.
+                </p>
+              </div>
+            </div>
+            <section class="panel">
+              <div class="bar">
+                <select data-ui-select id="donStatus">
+                  <option value="">All statuses</option>
+                  <option>success</option>
+                  <option>pending</option>
+                  <option>failed</option>
+                  <option>reversed</option>
+                </select>
+                <button class="btn small" id="donRefresh">Show</button>
+                <button class="btn small" id="donCsv">Export loaded gifts</button>
+              </div>
+              <div
+                class="cards"
+                id="donTotals"
+                style="margin-bottom:14px"
+              ></div>
+              <div class="scroll">
+                <table id="donTable">
+                  <thead>
+                    <tr>
+                      <th>When</th>
+                      <th>Amount</th>
+                      <th>Method</th>
+                      <th>Status</th>
+                      <th>Giver</th>
+                      <th>Reference</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="bar" style="margin-top:10px">
+                <button class="btn small" id="donMore">Load more</button>
+                <span class="hint" id="donPage"></span>
+              </div>
+            </section>
+          </div>
+
+          <div id="sec-ai" class="sec">
+            <div class="page-heading">
+              <div>
+                <span class="eyebrow">BEACON OF HOPE STUDIO</span>
+                <h1>AI access & plans</h1>
+                <p class="page-sub">
+                  Usage of the app assistants and paid entitlements.
+                </p>
+              </div>
+              <div class="heading-actions">
+                <button class="btn primary" id="openAccess">
+                  Manage member access
+                </button>
+              </div>
+            </div>
+            <div class="metric-grid" id="aiMetrics"></div>
+            <section class="panel">
+              <h2>Assistant usage</h2>
+              <p class="hint">
+                Recent daily attempts, including unsuccessful requests.
+              </p>
+              <div class="scroll">
+                <table id="aiUsageTable">
+                  <thead>
+                    <tr>
+                      <th>Day</th>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Attempts</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </section>
+            <section class="panel">
+              <h2>Member access</h2>
+              <p class="hint">Paid access and support adjustments.</p>
+              <div class="scroll">
+                <table id="aiEntTable">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Paid until</th>
+                      <th>Note</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="panel-actions"></div>
+              <div class="ok" id="aiMsg"></div>
+            </section>
+          </div>
+
+          <div id="sec-broadcasts" class="sec">
+            <div class="page-heading">
+              <div>
+                <span class="eyebrow">BEACON OF HOPE STUDIO</span>
+                <h1>WhatsApp</h1>
+                <p class="page-sub">
+                  Groups the bot delivers to, and the broadcast queue.
+                </p>
+              </div>
+            </div>
+            <section class="panel">
+              <div class="bar">
+                <h2 style="margin:0; flex:1">Connection</h2>
+              </div>
+              <div id="waConnBody">
+                <div class="hint">Checking bot status…</div>
+              </div>
+              <div class="ok" id="waMsg"></div>
+            </section>
+            <section class="panel">
+              <div class="bar">
+                <h2 style="margin:0; flex:1">Groups</h2>
+                <button class="btn small" id="waGroupsSync">
+                  Sync from WhatsApp
+                </button>
+                <button class="btn small" id="waGroupsReload">Reload</button>
+              </div>
+              <div class="hint">
+                The bot mirrors exactly the groups your linked number is in —
+                <b>Sync from WhatsApp</b> refreshes the list now (left groups
+                are removed automatically on every reconnect too).
+                <b>Active</b> groups receive publishes. A daily time
+                (Africa/Nairobi) turns the group into a scheduled morning
+                devotion instead of an instant post. Category filters which
+                devotional fits that group (empty = all). <b>Test</b> sends a
+                one-off check message to that group.
+              </div>
+              <div class="scroll" style="margin-top:10px">
+                <table id="waGroupsTable">
+                  <thead>
+                    <tr>
+                      <th>Group</th>
+                      <th>Category</th>
+                      <th>Daily time</th>
+                      <th>Active</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="ok" id="waGroupsMsg"></div>
+            </section>
+            <section class="panel">
+              <div class="bar">
+                <h2 style="margin:0; flex:1">Broadcast queue</h2>
+                <button class="btn small" id="waFlush">Send queued now</button>
+              </div>
+              <div class="hint" id="waConfig"></div>
+              <div class="scroll" style="margin-top:10px">
+                <table id="waTable">
+                  <thead>
+                    <tr>
+                      <th>When</th>
+                      <th>Kind</th>
+                      <th>Group</th>
+                      <th>Status</th>
+                      <th>Attempts</th>
+                      <th>Detail</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <div id="sec-audit" class="sec">
+            <div class="page-heading">
+              <div>
+                <span class="eyebrow">BEACON OF HOPE STUDIO</span>
+                <h1>Activity & audit</h1>
+                <p class="page-sub">Recent staff actions, newest first.</p>
+              </div>
+            </div>
+            <section class="panel">
+              <div class="scroll">
+                <table id="auditTable">
+                  <thead>
+                    <tr>
+                      <th>When</th>
+                      <th>Who</th>
+                      <th>Action</th>
+                      <th>Target</th>
+                      <th>Details</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+    <dialog
+      class="ui-dialog"
+      id="appearanceDialog"
+      aria-labelledby="appearanceTitle"
+      data-dismiss="outside"
+    >
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">MAKE YOURSELF AT HOME</span>
+          <h2 id="appearanceTitle">Your workspace, your way.</h2>
+          <p class="hint">Appearance preferences are saved in this browser.</p>
+        </div>
+        <button
+          class="icon-btn"
+          data-dialog-close
+          aria-label="Close appearance preferences"
+        >
+          <span data-icon="close"></span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <span class="field-label">Color palette</span>
+          <div id="paletteChoices" class="palette-choices"></div>
+        </div>
+        <div>
+          <span class="field-label">Display mode</span>
+          <div class="mode-choices">
+            <button class="choice" data-mode="light" aria-pressed="true">
+              <span data-icon="sun"></span>Light</button
+            ><button class="choice" data-mode="dark" aria-pressed="false">
+              <span data-icon="moon"></span>Dark
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn primary" data-dialog-close>Done</button>
+      </div>
+    </dialog>
+    <dialog
+      class="ui-dialog confirm"
+      id="confirmDialog"
+      role="alertdialog"
+      aria-labelledby="confirmTitle"
+      aria-describedby="confirmDescription"
+    >
+      <div class="modal-head">
+        <h2 id="confirmTitle">Confirm this change</h2>
+      </div>
+      <div class="modal-body"><p id="confirmDescription"></p></div>
+      <div class="modal-foot">
+        <button class="btn secondary" id="confirmCancel" data-initial-focus>
+          Cancel</button
+        ><button class="btn danger" id="confirmProceed">Confirm</button>
+      </div>
+    </dialog>
+    <dialog
+      class="ui-dialog confirm"
+      id="privacyDialog"
+      aria-labelledby="privacyTitle"
+      data-dismiss="outside"
+    >
+      <div class="modal-head">
+        <h2 id="privacyTitle">A workspace built on trust.</h2>
+        <button
+          class="icon-btn"
+          data-dialog-close
+          aria-label="Close privacy information"
+        >
+          <span data-icon="close"></span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>
+          Mood and journey insights show anonymous totals. The studio never
+          displays individual check-in notes, journal entries or notebook
+          content.
+        </p>
+        <p>
+          Workspace tools follow each team member’s role. Role and access
+          changes are recorded in the audit log.
+        </p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn primary" data-dialog-close>Understood</button>
+      </div>
+    </dialog>
+    <dialog class="ui-dialog" id="accessDialog" aria-labelledby="accessTitle">
+      <div class="modal-head">
+        <div>
+          <h2 id="accessTitle">Manage member access</h2>
+          <p class="hint">Grant or extend access for an existing member.</p>
+        </div>
+        <button
+          class="icon-btn"
+          data-dialog-close
+          aria-label="Close access adjustment"
+        >
+          <span data-icon="close"></span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <label class="field" for="aiEntEmail"
+          >Member<select id="aiEntEmail" data-ui-select>
+            <option value="" disabled selected>Choose a member</option>
+          </select></label
+        ><label class="field" for="aiEntUntil"
+          >Access until · YYYY-MM-DD HH:mm<input
+            id="aiEntUntil"
+            placeholder="2027-01-04 05:00"
+          /><small>East Africa Time · Africa/Nairobi</small></label
+        ><label class="field" for="aiEntNote"
+          >Support note<input
+            id="aiEntNote"
+            maxlength="300"
+            placeholder="Reason or support reference"
+        /></label>
+        <p class="err" id="accessError" role="alert"></p>
+        <p class="hint">
+          This adjustment does not initiate a charge or reset the free
+          allowance.
+        </p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn secondary" data-dialog-close>Cancel</button
+        ><button class="btn primary" id="aiEntSave">Save access</button>
+      </div>
+    </dialog>
+    <dialog
+      class="ui-dialog confirm"
+      id="roleDialog"
+      aria-labelledby="roleTitle"
+    >
+      <div class="modal-head"><h2 id="roleTitle">Update member role</h2></div>
+      <div class="modal-body">
+        <label class="field" for="roleValue"
+          >Workspace role<select id="roleValue" data-ui-select>
+            <option value="user">Reader</option>
+            <option value="editor">Editor</option>
+            <option value="admin">Administrator</option>
+          </select></label
+        >
+        <p class="hint">
+          Changing a role updates workspace permissions and is recorded in the
+          audit log.
+        </p>
+        <p class="err" id="roleError" role="alert"></p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn secondary" data-dialog-close data-initial-focus>
+          Cancel</button
+        ><button class="btn primary" id="roleSave">Update role</button>
+      </div>
+    </dialog>
+    <script>
+      __SCRIPTS__
+    </script>
+  </body>
+</html>
