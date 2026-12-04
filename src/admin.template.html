@@ -85,8 +85,6 @@
               aria-label="Profile menu"
             >
               <span class="avatar" id="headerAvatar">B</span>
-              <span class="profile-name" id="profileName"></span>
-              <span data-icon="chevron-down"></span>
             </button>
             <div class="profile-dropdown" id="profileDropdown" hidden>
               <div class="profile-id" id="whoami"></div>
@@ -870,6 +868,46 @@
             </section>
           </div>
 
+          <div id="sec-thoughts" class="sec">
+            <div class="page-heading">
+              <div>
+                <span class="eyebrow">BEACON OF HOPE STUDIO</span>
+                <h1>Verse thoughts</h1>
+                <p class="page-sub">The public conversation members are having on Scripture, across every bible version.</p>
+              </div>
+            </div>
+            <section class="panel">
+              <div class="stat-row" id="thoughtsStats"></div>
+            </section>
+            <section class="panel">
+              <h2>Where the conversation is</h2>
+              <div class="thoughts-top" id="thoughtsTop"></div>
+            </section>
+            <section class="panel">
+              <h2>Recent activity</h2>
+              <div id="thoughtsRecent" class="thoughts-recent"></div>
+            </section>
+            <section class="panel">
+              <h2>Moderation queue</h2>
+              <p class="page-sub">Reported and hidden contributions. Administrators hide or restore; every count in the app reflects live rows only.</p>
+              <div class="scroll">
+                <table id="thoughtsQueue">
+                  <thead>
+                    <tr>
+                      <th>Who</th>
+                      <th>Reference</th>
+                      <th>Thought</th>
+                      <th>Status</th>
+                      <th>Reports</th>
+                      <th>When</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
           <div id="sec-audit" class="sec">
             <div class="page-heading">
               <div>

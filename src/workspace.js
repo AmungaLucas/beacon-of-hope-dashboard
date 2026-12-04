@@ -255,6 +255,7 @@ function buildNav() {
         ["overview", "grid", "Overview"],
         ["devotions", "book", "Devotionals"],
         ["inspirations", "play", "Inspirations"],
+        ["thoughts", "message", "Verse thoughts"],
       ],
     ],
     [
@@ -276,7 +277,7 @@ function buildNav() {
   $("nav").innerHTML = groups
     .map(([label, items]) => {
       const rows = items.filter(
-        ([id]) => isAdmin() || ["devotions", "inspirations"].includes(id),
+        ([id]) => isAdmin() || ["devotions", "inspirations", "thoughts"].includes(id),
       );
       return rows.length
         ? '<span class="nav-heading">' +
@@ -316,14 +317,18 @@ function showDash() {
     esc(me.email || "") +
     (isAdmin() ? " · Administrator" : " · Editor");
   $("headerAvatar").textContent = initials(me.name);
-  $("profileName").textContent = me.name;
   $("welcomeLabel").textContent =
     "WELCOME BACK, " + String(me.name).split(" ")[0].toUpperCase();
   document
     .querySelectorAll(".adminOnly,.adminWrap,.adminWrap2")
     .forEach((el) => (el.style.display = isAdmin() ? "" : "none"));
   buildNav();
-  activate(isAdmin() ? "overview" : "devotions");
+  let restore = null;
+  try {
+    restore = localStorage.getItem("boh-studio-tab");
+  } catch {}
+  const fallback = isAdmin() ? "overview" : "devotions";
+  activate(isAdmin() && restore && restore !== "devotions" && restore !== "inspirations" ? restore : fallback);
 }
 function showLogin(text = "") {
   try {
@@ -355,13 +360,14 @@ async function activate(id) {
     overview: "Overview",
     devotions: "Devotionals",
     inspirations: "Inspirations",
+    thoughts: "Verse thoughts",
     people: "People & permissions",
     finances: "Giving & finances",
     ai: "AI access & plans",
     broadcasts: "WhatsApp",
     audit: "Activity & audit",
   };
-  if (!names[id] || (!isAdmin() && !["devotions", "inspirations"].includes(id)))
+  if (!names[id] || (!isAdmin() && !["devotions", "inspirations", "thoughts"].includes(id)))
     return;
   if (
     page !== id &&
@@ -379,6 +385,9 @@ async function activate(id) {
     $("devList").style.display = "";
   }
   page = id;
+  try {
+    localStorage.setItem("boh-studio-tab", id);
+  } catch {}
   document
     .querySelectorAll(".sec")
     .forEach((el) => (el.style.display = el.id === "sec-" + id ? "" : "none"));
@@ -407,6 +416,7 @@ async function activate(id) {
     ai: loadAi,
     broadcasts: loadWhatsapp,
     audit: loadAudit,
+    thoughts: loadThoughts,
   };
   await loaders[id]();
 }
@@ -1479,6 +1489,108 @@ async function testWhatsappSend(id) {
   )
     await performWhatsappSend(id);
 }
+/* ====== verse thoughts ====== */
+function thoughtBookName(id) {
+  return (typeof BOOKS !== "undefined" && BOOKS[id - 1]) || "Book " + id;
+}
+function thoughtRefText(bookId, chapter, verse) {
+  return bookName(bookId) + " " + chapter + ":" + verse;
+}
+function thoughtStat(label, value) {
+  return '<div class="stat"><strong>' + esc(String(value)) + "</strong><span>" + esc(label) + "</span></div>";
+}
+function topList(rows) {
+  return rows.length
+    ? '<ul class="top-list">' +
+        rows
+          .map(
+            (row) =>
+              "<li><span>" + esc(row[0]) + "</span><strong>" + esc(row[1]) + "</strong></li>",
+          )
+          .join("") +
+        "</ul>"
+    : '<p class="muted">Nothing yet.</p>';
+}
+async function loadThoughts() {
+  const statsBox = $("thoughtsStats");
+  statsBox.innerHTML = '<p class="muted">Loading…</p>';
+  try {
+    const [stats, queue] = await Promise.all([
+      api("/studio/thoughts/stats"),
+      api("/studio/thoughts/moderation?filter=queue"),
+    ]);
+    statsBox.innerHTML = [
+      thoughtStat("Contributions", stats.totals.thoughts),
+      thoughtStat("Contributors", stats.totals.contributors),
+      thoughtStat("Verses discussed", stats.totals.verses),
+      thoughtStat("This week", stats.week.thoughts + " by " + stats.week.contributors),
+      thoughtStat("Reported", stats.totals.reported),
+      thoughtStat("Hidden", stats.totals.hidden),
+    ].join("");
+    $("thoughtsTop").innerHTML =
+      "<div><h3>Top books</h3>" +
+      topList(stats.topBooks.map((r) => [thoughtBookName(r.bookId), r.thoughts + " · " + r.contributors])) +
+      '</div><div><h3>Top chapters</h3>' +
+      topList(stats.topChapters.map((r) => [thoughtBookName(r.bookId) + " " + r.chapter, r.thoughts + " · " + r.contributors])) +
+      '</div><div><h3>Top verses</h3>' +
+      topList(stats.topVerses.map((r) => [thoughtRefText(r.bookId, r.chapter, r.verse), r.thoughts + " · " + r.contributors])) +
+      "</div>";
+    $("thoughtsRecent").innerHTML = stats.recent.length
+      ? stats.recent
+          .map(
+            (r) =>
+              '<div class="recent-item"><strong>' +
+              esc(r.name || "—") +
+              '</strong><span class="ref">' +
+              esc(thoughtRefText(r.bookId, r.chapter, r.verse)) +
+              "</span><p>" +
+              esc(String(r.body || "").slice(0, 140)) +
+              "</p></div>",
+          )
+          .join("")
+      : '<p class="muted">No contributions yet.</p>';
+    renderThoughtsQueue(queue.items);
+  } catch (error) {
+    statsBox.innerHTML =
+      '<p class="muted">Verse thoughts could not load right now. ' + esc(error.message || "") + "</p>";
+  }
+}
+function renderThoughtsQueue(items) {
+  const admin = isAdmin();
+  $("thoughtsQueue").querySelector("tbody").innerHTML = items.length
+    ? items
+        .map(
+          (r) =>
+            "<tr><td>" +
+            esc(r.name || "—") +
+            '</td><td class="reason">' +
+            esc(thoughtRefText(r.bookId, r.chapter, r.verse)) +
+            '</td><td class="reason">' +
+            esc(String(r.body || "").slice(0, 120)) +
+            "</td><td>" +
+            esc(r.status) +
+            "</td><td>" +
+            esc(String(r.reportCount)) +
+            "</td><td>" +
+            esc(when(r.createdAt)) +
+            "</td><td>" +
+            (admin
+              ? '<button class="btn ghost" data-thought-action="hide" data-id="' +
+                r.id +
+                '"' +
+                (r.status === "hidden" ? " disabled" : "") +
+                ">Hide</button> " +
+                '<button class="btn ghost" data-thought-action="restore" data-id="' +
+                r.id +
+                '"' +
+                (r.status === "live" ? " disabled" : "") +
+                ">Restore</button>"
+              : "—") +
+            "</td></tr>",
+        )
+        .join("")
+    : '<tr><td colspan="7">Nothing in the queue. The conversation is healthy.</td></tr>';
+}
 async function loadAudit() {
   loadingTable("auditTable", 5);
   try {
@@ -1745,7 +1857,11 @@ function boot() {
       e.returnValue = "";
     }
   });
-  if (token && me)
+  if (token && me) {
+    // Resume silently: a refresh must not flash the sign-in screen. The
+    // dashboard renders from the cached session; validation below only
+    // corrects it if the token has since expired.
+    showDash();
     api("/auth/me")
       .then((user) => {
         me = user;
@@ -1753,5 +1869,6 @@ function boot() {
         showDash();
       })
       .catch(() => showLogin("Please sign in to your workspace."));
+  }
 }
 boot();

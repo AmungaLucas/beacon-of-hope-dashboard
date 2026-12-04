@@ -229,25 +229,15 @@ body {
 .profile-btn {
   display: flex;
   align-items: center;
-  gap: 8px;
   min-height: 40px;
-  padding: 4px 10px 4px 4px;
+  padding: 3px;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 50%;
   cursor: pointer;
 }
 .profile-btn:hover {
   background: var(--surface-hover);
-}
-.profile-name {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text);
-  max-width: 140px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 .profile-dropdown {
   position: absolute;
@@ -1638,4 +1628,83 @@ textarea {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ====== verse thoughts module ====== */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+.stat-row .stat {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: var(--overlay);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stat-row .stat strong {
+  font-size: 22px;
+  color: var(--text);
+}
+.stat-row .stat span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.thoughts-top {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.thoughts-top h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.top-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.top-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 6px;
+}
+.top-list li strong {
+  color: var(--link);
+  white-space: nowrap;
+}
+.thoughts-recent {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.recent-item {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--overlay);
+}
+.recent-item strong {
+  font-size: 12px;
+  margin-right: 8px;
+}
+.recent-item .ref {
+  font-size: 11px;
+  color: var(--link);
+}
+.recent-item p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--secondary, var(--text));
+  line-height: 1.5;
 }
