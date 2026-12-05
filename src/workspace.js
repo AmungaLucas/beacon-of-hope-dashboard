@@ -820,6 +820,19 @@ async function devSave() {
     }
   });
 }
+async function previewWhatsappPublish(path, publishAt, label) {
+  const plan = await api(path + "/whatsapp-plan?publishAt=" + encodeURIComponent(publishAt));
+  const recipients = plan.items.map((item) => item.name + " · " + when(item.deliveryAt));
+  const description = [
+    "Publication · " + when(publishAt) + " EAT",
+    "",
+    recipients.length ? "WhatsApp deliveries (EAT)" : "No eligible active WhatsApp groups.",
+    ...recipients,
+  ].join("\n");
+  return await confirmChange("Publish this " + label + "?", description, "Publish " + label)
+    ? plan.token
+    : null;
+}
 async function devAction(kind) {
   $("devErr").textContent = "";
   if (!devEditingId) {
@@ -832,23 +845,19 @@ async function devAction(kind) {
     return;
   }
   let publishAt;
+  let whatsappPlanToken;
   try {
-    if (kind === "publish") publishAt = isoEAT($("devPublishAt").value);
+    if (kind === "publish") {
+      publishAt = isoEAT($("devPublishAt").value);
+      whatsappPlanToken = await previewWhatsappPublish(
+        "/studio/devotionals/" + encodeURIComponent(devEditingId), publishAt, "devotional",
+      );
+    }
   } catch (e) {
     $("devErr").textContent = e.message;
     return;
   }
-  if (
-    kind === "publish" &&
-    !(await confirmChange(
-      "Publish this devotional?",
-      "Publication: " +
-        when(publishAt) +
-        ". This also queues its WhatsApp broadcast.",
-      "Publish devotional",
-    ))
-  )
-    return;
+  if (kind === "publish" && !whatsappPlanToken) return;
   if (
     kind === "unpublish" &&
     !(await confirmChange(
@@ -874,7 +883,7 @@ async function devAction(kind) {
             kind,
           {
             method: "POST",
-            body: JSON.stringify(publishAt ? { publishAt } : {}),
+            body: JSON.stringify(publishAt ? { publishAt, whatsappPlanToken } : {}),
           },
         );
         devRow = await api(
@@ -1007,35 +1016,27 @@ async function insAction(kind) {
     return;
   }
   let publishAt;
+  let whatsappPlanToken;
   try {
-    if (kind === "publish") publishAt = isoEAT($("insPublishAt").value);
+    if (kind === "publish") {
+      publishAt = isoEAT($("insPublishAt").value);
+      whatsappPlanToken = await previewWhatsappPublish(
+        "/studio/inspirations/" + encodeURIComponent(insEditingId), publishAt, "inspiration",
+      );
+    }
   } catch (e) {
     $("insErr").textContent = e.message;
     return;
   }
+  if (kind === "publish" && !whatsappPlanToken) return;
   if (
-    ["delete", "publish", "unpublish"].includes(kind) &&
+    ["delete", "unpublish"].includes(kind) &&
     !(await confirmChange(
-      kind === "delete"
-        ? "Delete this inspiration?"
-        : kind === "publish"
-          ? "Publish this inspiration?"
-          : "Return to draft?",
-      kind === "delete"
-        ? "This permanently removes the inspiration."
-        : kind === "publish"
-          ? "Publication: " +
-            when(publishAt) +
-            ". This also queues its WhatsApp broadcast."
-          : "This inspiration will leave the published feed.",
-      kind === "delete"
-        ? "Delete inspiration"
-        : kind === "publish"
-          ? "Publish inspiration"
-          : "Return to draft",
+      kind === "delete" ? "Delete this inspiration?" : "Return to draft?",
+      kind === "delete" ? "This permanently removes the inspiration." : "This inspiration will leave the published feed.",
+      kind === "delete" ? "Delete inspiration" : "Return to draft",
     ))
-  )
-    return;
+  ) return;
   await withBusy(
     $(
       {
@@ -1056,7 +1057,7 @@ async function insAction(kind) {
             method: kind === "delete" ? "DELETE" : "POST",
             ...(kind === "delete"
               ? {}
-              : { body: JSON.stringify(publishAt ? { publishAt } : {}) }),
+              : { body: JSON.stringify(publishAt ? { publishAt, whatsappPlanToken } : {}) }),
           },
         );
         if (kind === "delete") {

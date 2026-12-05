@@ -817,16 +817,11 @@
                   Sync from WhatsApp
                 </button>
                 <button class="btn small" id="waGroupsReload">Reload</button>
+                <button class="btn small" id="waAllGroups">Manage all groups</button>
               </div>
               <div class="hint">
-                The bot mirrors exactly the groups your linked number is in —
-                <b>Sync from WhatsApp</b> refreshes the list now (left groups
-                are removed automatically on every reconnect too).
-                <b>Active</b> groups receive publishes. A daily time
-                (Africa/Nairobi) turns the group into a scheduled morning
-                devotion instead of an instant post. Category filters which
-                devotional fits that group (empty = all). <b>Test</b> sends a
-                one-off check message to that group.
+                Active groups receive eligible publishes. Sync to discover groups.
+                Devotion times use East Africa Time.
               </div>
               <div class="scroll" style="margin-top:10px">
                 <table id="waGroupsTable">
@@ -847,19 +842,20 @@
             <section class="panel">
               <div class="bar">
                 <h2 style="margin:0; flex:1">Broadcast queue</h2>
-                <button class="btn small" id="waFlush">Send queued now</button>
+                <button class="btn small" id="waFlush">Retry failed deliveries</button>
               </div>
               <div class="hint" id="waConfig"></div>
               <div class="scroll" style="margin-top:10px">
                 <table id="waTable">
                   <thead>
                     <tr>
-                      <th>When</th>
-                      <th>Kind</th>
+                      <th>Delivery (EAT)</th>
+                      <th>Content</th>
                       <th>Group</th>
                       <th>Status</th>
                       <th>Attempts</th>
                       <th>Detail</th>
+                      <th></th>
                     </tr>
                   </thead>
                   <tbody></tbody>
@@ -986,7 +982,7 @@
       <div class="modal-head">
         <h2 id="confirmTitle">Confirm this change</h2>
       </div>
-      <div class="modal-body"><p id="confirmDescription"></p></div>
+      <div class="modal-body"><p id="confirmDescription" style="white-space:pre-line; max-height:45vh; overflow:auto"></p></div>
       <div class="modal-foot">
         <button class="btn secondary" id="confirmCancel" data-initial-focus>
           Cancel</button

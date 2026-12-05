@@ -154,6 +154,7 @@ function devFormPayload() {
 
 /* ====== whatsapp ====== */
 let waQrTimer = null;
+let waShowAll = false;
 async function loadWhatsappConnection() {
   try {
     const data = await api("/studio/whatsapp/qr");
@@ -202,6 +203,7 @@ async function loadWhatsappGroups() {
     const data = await api("/studio/whatsapp/groups");
     $("waGroupsTable").querySelector("tbody").innerHTML =
       data.items
+        .filter((group) => waShowAll || group.active)
         .map(
           (g) =>
             `<tr>
@@ -213,7 +215,7 @@ async function loadWhatsappGroups() {
       </tr>`,
         )
         .join("") ||
-      '<tr><td colspan="5" class="muted">No groups yet — link the bot, then press <b>Sync from WhatsApp</b>; the groups your number has joined appear here.</td></tr>';
+      '<tr><td colspan="5" class="muted">No active groups. Manage all groups or sync to discover more.</td></tr>';
     window.__waGroups = data.items;
   } catch (e) {
     if (e.message !== "auth") $("waGroupsMsg").textContent = "⚠ " + e.message;
@@ -224,7 +226,10 @@ async function syncWhatsappGroups() {
     try {
       const r = await api("/studio/whatsapp/groups/sync", { method: "POST" });
       $("waGroupsMsg").textContent = r.note || "Sync queued.";
-      setTimeout(loadWhatsappGroups, 8000);
+      waShowAll = true;
+      $("waAllGroups").textContent = "Back to active groups";
+      await loadWhatsappGroups();
+      setTimeout(loadWhatsappGroups, 22000);
     } catch (e) {
       if (e.message !== "auth") $("waGroupsMsg").textContent = "⚠ " + e.message;
     }
@@ -287,18 +292,20 @@ async function loadWhatsapp() {
       loadWhatsappGroups(),
       loadWhatsappConnection(),
     ]);
-    $("waConfig").innerHTML = data.configured
-      ? "Baileys bot linked. Publishes are delivered automatically (the bot also retries queued rows every minute)."
-      : "Baileys bot not linked yet — publishes are <b>queued but not sent</b>. Scan the pairing QR once (WhatsApp → Linked devices); the bot then delivers everything. See the WhatsApp notes.";
-    $("waTable").querySelector("tbody").innerHTML =
-      data.items
-        .map(
-          (r) =>
-            `<tr><td>${when(r.created_at)}</td><td>${esc(r.kind)}</td><td class="reason" style="max-width:180px; overflow-wrap:anywhere">${esc(r.target || "—")}</td>` +
-            `<td><span class="chip ${r.status}">${r.status}</span></td><td>${r.attempts}</td><td class="reason">${esc(r.error || "")}</td></tr>`,
-        )
-        .join("") ||
-      '<tr><td colspan="6" class="muted">No broadcasts queued yet.</td></tr>';
+    $("waConfig").textContent = data.bot?.linked || data.configured
+      ? "Delivery is connected."
+      : "Delivery is offline. Pending deliveries will wait for a connection.";
+    $("waTable").querySelector("tbody").innerHTML = data.items.map((row) => {
+      const pending = row.status === "queued";
+      const status = pending && row.attempts >= 10 ? "Failed"
+        : pending && row.delivery_at && !row.group_active ? "Paused"
+        : pending && Date.parse(row.delivery_at) > Date.now() ? "Scheduled"
+        : row.status;
+      return `<tr><td>${when(row.sent_at || row.delivery_at || row.created_at)}</td>
+        <td>${esc(row.content_title || row.kind)}</td><td>${esc(row.group_name || row.target)}</td>
+        <td>${esc(status)}</td><td>${row.attempts}</td><td>${esc(row.error || "")}</td>
+        <td>${pending ? `<button class="mini primary" data-wadispatch="${esc(row.id)}">${row.attempts ? "Retry now" : "Dispatch now"}</button>` : ""}</td></tr>`;
+    }).join("") || '<tr><td colspan="7" class="muted">No deliveries queued.</td></tr>';
   } catch (e) {
     if (e.message !== "auth") $("waMsg").textContent = "⚠ " + e.message;
   }
@@ -309,9 +316,9 @@ async function performWaFlush() {
       method: "POST",
       body: "{}",
     });
-    $("waMsg").textContent = r.tried
+    $("waMsg").textContent = r.note || (r.tried
       ? `Attempted ${r.tried}, sent ${r.sent}.`
-      : "Nothing to send (or gateway not configured).";
+      : "No failed deliveries to retry.");
     await loadWhatsapp();
   } catch (e) {
     if (e.message !== "auth") $("waMsg").textContent = "⚠ " + e.message;
@@ -457,6 +464,26 @@ $("aiEntTable").addEventListener("click", (e) => {
 });
 $("waFlush").addEventListener("click", waFlush);
 $("waGroupsReload").addEventListener("click", loadWhatsappGroups);
+$("waAllGroups").addEventListener("click", () => {
+  waShowAll = !waShowAll;
+  $("waAllGroups").textContent = waShowAll ? "Back to active groups" : "Manage all groups";
+  void loadWhatsappGroups();
+});
+$("waTable").addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-wadispatch]");
+  if (!button) return;
+  await withBusy(button, "Dispatching…", async () => {
+    try {
+      const result = await api("/studio/whatsapp/queue/" + encodeURIComponent(button.dataset.wadispatch) + "/dispatch", {
+        method: "POST", body: "{}",
+      });
+      $("waMsg").textContent = result.note;
+      await loadWhatsapp();
+    } catch (error) {
+      $("waMsg").textContent = error.message;
+    }
+  });
+});
 $("waGroupsSync").addEventListener("click", syncWhatsappGroups);
 $("waGroupsTable").addEventListener("click", (e) => {
   if (e.target?.dataset?.wasave) saveWhatsappGroup(e.target.dataset.wasave);
